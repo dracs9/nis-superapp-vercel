@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  Logout - NIS SuperApp
+{% endblock %}
+
+{% block content %}
+  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8">
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-soft p-8 border border-gray-200 dark:border-gray-700">
+        <!-- Logo/Brand -->
+        <div class="text-center">
+          <div class="mx-auto h-16 w-16 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full flex items-center justify-center shadow-soft">
+            <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+          </div>
+          <h2 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">Sign Out</h2>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Are you sure you want to sign out of your NIS SuperApp account?</p>
+        </div>
+
+        <!-- Logout Form -->
+        <form method="post" action="{% url 'account_logout' %}" class="mt-8 space-y-4">
+          {% csrf_token %}
+
+          <!-- Action Buttons -->
+          <div class="space-y-4">
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all duration-200">Yes, Sign Out</button>
+
+            <a href="{% url 'core:home' %}" class="w-full flex justify-center py-3 px-4 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200">Cancel</a>
+          </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+          <p class="text-xs text-gray-500 dark:text-gray-400">Your session will be securely terminated.</p>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Need help?
+          <a href="mailto:support@nis.kz" class="font-medium text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300">Contact Support</a>
+        </p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
